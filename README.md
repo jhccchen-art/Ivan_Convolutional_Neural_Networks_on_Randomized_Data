@@ -1,4 +1,4 @@
-# Convolutional Neural Networks on Randomized Data
+# Convolutional Neural Networks on Randomized Data(Group21' coursework)
 
 ## 📖 Overview
 
@@ -42,6 +42,9 @@ All images are resized/padded to **32×32** for consistency.
 | **Confusion Matrices** | Per-class accuracy heatmaps |
 
 ## 📂 Repository Structure
+There are a total of four files for reproducing experiments and one improved experiment in this documentation. Among them, COMP7404 contains the complete experimental code (covering Experiments 1, 2, 3, and 4), which has been split into three separate code files due to computational resource limitations.
+The file COMP7404（生成fig） is used to generate visualizations that better illustrate the experimental principles, with one image from the dataset selected as a demonstration case.
+The improved experiment introduces a clustering method to enhance recognition accuracy.
 
 ## 🚀 How to Run
 ### Step 1: Open the notebook
@@ -60,6 +63,17 @@ EVAL_EVERY   = 2      # Evaluate test accuracy every N epochs
 ### Hardware
 Recommended: Colab GPU (e.g., H100 GPU )
 Training 400 epochs on CPU is very slow
+
+## 🧪 Experimental Framework Overview(COMP7404)
+| Cell   | Experiment Name               | Dataset                          | Corresponding Paper               |
+|--------|-------------------------------|----------------------------------|-----------------------------------|
+| Cell 0 | Public Infrastructure         | —                                | —                                 |
+| Cell 1 | Global Pixel Shuffle          | MNIST / Fashion-MNIST / CIFAR10  | Section 2, Fig 2/4/6, Table 1     |
+| Cell 2 | Confusion Matrix Analysis     | CIFAR10                          | Fig 13/14/15, Table 4            |
+| Cell 3 | Patch Permutation             | CIFAR10                          | Section 3, Fig 8                  |
+| Cell 4 | Local Pixel Swap              | CIFAR10                          | Section 4, Fig 10                 |
+| Cell 5 | Dilated CNN                   | CIFAR10                          | Section 5, Fig 11                 |
+
 ## 📊 Key Findings
 CNNs excel on natural images — they exploit local spatial correlations through convolutional filters
 Pixel permutation eliminates CNN advantage — when spatial structure is destroyed, CNN accuracy drops significantly while MLP performance remains relatively stable
@@ -73,5 +87,6 @@ Progressive degradation of spatial information:
 d=1: Nearly identical to original
 d=4: Mild distortion, local features partially preserved
 d=16: Heavy distortion, structure largely destroyed
+
 ## 📄 License
-This project is for academic purposes (COMP7404 coursework, HKU).
+This project is for academic purposes (COMP7404 Group21 coursework, HKU).
