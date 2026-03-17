@@ -42,3 +42,35 @@ All images are resized/padded to **32×32** for consistency.
 | **Confusion Matrices** | Per-class accuracy heatmaps |
 
 ## 📂 Repository Structure
+🚀 How to Run
+Step 1: Open the notebook
+jupyter notebook "COMP7404（生成fig）.ipynb"
+Step 2: Run Cell 0 first
+⚠️ Cell 0 (Public Base) must be executed first every time — it initializes all imports, global configurations, model definitions, training utilities, and visualization tools.
+Step 3: Run experiment cells
+Each subsequent cell generates specific figures (Fig 5, Fig 9, learning curves, confusion matrices, etc.)
+Key Hyperparameters
+NUM_EPOCHS   = 400    # Paper setting (use 50-100 for quick test)
+BATCH_SIZE   = 128
+LR           = 1e-4
+WEIGHT_DECAY = 1e-6
+SEED         = 42
+EVAL_EVERY   = 2      # Evaluate test accuracy every N epochs
+Hardware
+Recommended: Colab GPU (e.g., H100 GPU )
+Training 400 epochs on CPU is very slow
+📊 Key Findings
+CNNs excel on natural images — they exploit local spatial correlations through convolutional filters
+Pixel permutation eliminates CNN advantage — when spatial structure is destroyed, CNN accuracy drops significantly while MLP performance remains relatively stable
+Dilated CNNs capture larger receptive fields but still rely on spatial regularity
+Local swaps with small distance preserve enough structure for CNNs to maintain partial advantage
+📸 Sample Outputs
+Figure 5 — Pixel Shuffle Visualization
+Original CIFAR-10 images (left) vs. globally pixel-shuffled versions (right), demonstrating complete destruction of spatial structure.
+Figure 9 — Local Pixel Swap
+Progressive degradation of spatial information:
+d=1: Nearly identical to original
+d=4: Mild distortion, local features partially preserved
+d=16: Heavy distortion, structure largely destroyed
+📄 License
+This project is for academic purposes (COMP7404 coursework, HKU).
